@@ -14,11 +14,15 @@ CREATE TABLE "users" (
 CREATE TABLE "search_history" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
+    "hostname" TEXT NOT NULL,
     "ipAddress" TEXT NOT NULL,
     "city" TEXT,
     "region" TEXT,
     "country" TEXT,
     "loc" TEXT,
+    "org" TEXT,
+    "postal" TEXT,
+    "timezone" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "search_history_pkey" PRIMARY KEY ("id")

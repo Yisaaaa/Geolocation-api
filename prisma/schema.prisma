@@ -29,11 +29,15 @@ model User {
 model SearchHistory {
   id        String   @id @default(uuid())
   userId    String
+  hostname  String
   ipAddress String
   city      String?
   region    String?
   country   String?
-  loc       String? // e.g., "lat, long"
+  loc       String? // e.g., "lat, long",
+  org       String?
+  postal    String?
+  timezone  String?
   createdAt DateTime @default(now())
 
   user      User     @relation(fields: [userId], references: [id])
