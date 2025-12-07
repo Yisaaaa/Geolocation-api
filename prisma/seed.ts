@@ -1,5 +1,6 @@
 import { PrismaClient } from "../generated/prisma/client";
 import bcrypt from "bcryptjs";
+import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 
 const prisma = new PrismaClient({
@@ -26,13 +27,13 @@ async function main() {
 
   console.log("Created user:", user);
   console.log("Seeding completed");
-
-  main()
-    .catch((e) => {
-      console.error(e);
-      process.exit(1);
-    })
-    .finally(async () => {
-      await prisma.$disconnect();
-    });
 }
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
