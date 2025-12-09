@@ -14,7 +14,6 @@ CREATE TABLE "users" (
 CREATE TABLE "search_history" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
-    "hostname" TEXT NOT NULL,
     "ipAddress" TEXT NOT NULL,
     "city" TEXT,
     "region" TEXT,
